@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gopal Mishra — Test Manager & QA Automation Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1E3D;
+    --navy-mid: #152E58;
+    --blue: #1A5EBF;
+    --blue-light: #E8F0FB;
+    --accent: #D4A853;
+    --accent-light: #FDF6E7;
+    --text: #0B1E3D;
+    --text-muted: #5A6A82;
+    --border: #D8E2EF;
+    --bg: #F7F9FC;
+    --white: #FFFFFF;
+    --green: #1B7A4A;
+    --green-light: #E6F5ED;
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247, 249, 252, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--navy); letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--navy); color: var(--white) !important;
+    padding: 7px 18px; border-radius: 20px;
+    font-size: 13px !important;
+  }
+  .nav-cta:hover { background: var(--blue) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 40px 64px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,94,191,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 780px; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-light); color: var(--green);
+    font-size: 12px; font-weight: 500;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px; line-height: 1.1; letter-spacing: -0.5px;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero-role {
+    font-size: 16px; color: var(--text-muted); font-weight: 300;
+    margin-bottom: 20px; letter-spacing: 0.02em;
+  }
+  .hero-summary {
+    font-size: 15px; color: var(--text-muted); line-height: 1.75;
+    max-width: 640px; margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    padding-top: 28px; border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px; color: var(--navy); line-height: 1;
+    display: block; margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .hero-contacts {
+    display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .hero-contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-muted);
+    text-decoration: none;
+  }
+  .hero-contact-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .hero-contact-item:hover { color: var(--blue); }
+
+  /* SECTION */
+  section { padding: 56px 40px; border-bottom: 1px solid var(--border); background: var(--white); }
+  section:nth-child(odd) { background: var(--bg); }
+  .section-header { margin-bottom: 36px; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--navy); letter-spacing: -0.3px;
+  }
+
+  /* SKILLS */
+  .skills-categories { display: flex; flex-direction: column; gap: 20px; }
+  .skill-group-label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px; }
+  .skills-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 13px; padding: 6px 14px;
+    border-radius: 20px; border: 1px solid var(--border);
+    color: var(--text); background: var(--white);
+    transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .pill.highlight { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; padding-left: 24px; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; margin-bottom: 40px; }
+  .exp-item::before {
+    content: ''; position: absolute; left: -28px; top: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--blue);
+  }
+  .exp-item:first-child::before { background: var(--blue); }
+  .exp-company-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .exp-company {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--blue);
+  }
+  .exp-date {
+    font-size: 11px; color: var(--text-muted);
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .exp-title {
+    font-size: 17px; font-weight: 500; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .exp-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 10px; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exp-tag {
+    font-size: 11px; padding: 3px 8px;
+    background: var(--blue-light); color: var(--blue);
+    border-radius: 4px;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { box-shadow: 0 8px 32px rgba(11,30,61,0.08); transform: translateY(-2px); }
+  .project-card.featured { border-color: var(--accent); }
+  .project-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .project-badge {
+    font-size: 11px; font-weight: 500;
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .badge-ai { background: var(--accent-light); color: #8B6914; }
+  .badge-personal { background: var(--green-light); color: var(--green); }
+  .badge-enterprise { background: var(--blue-light); color: var(--blue); }
+  .project-icon { font-size: 24px; }
+  .project-name { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .project-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; flex: 1; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tech-pill {
+    font-size: 11px; padding: 3px 8px;
+    background: var(--bg); color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .project-link {
+    font-size: 13px; color: var(--blue); text-decoration: none;
+    font-weight: 500; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .ach-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 18px 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .ach-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .ach-icon.gold { background: var(--accent-light); }
+  .ach-icon.blue { background: var(--blue-light); }
+  .ach-icon.green { background: var(--green-light); }
+  .ach-title { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+  .ach-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact-info { }
+  .contact-intro { font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 28px; }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--text); text-decoration: none;
+    padding: 12px 16px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .contact-link-label { font-size: 11px; color: var(--text-muted); display: block; }
+  .contact-link-value { font-size: 14px; font-weight: 500; }
+  .repo-card {
+    background: var(--navy); border-radius: var(--radius);
+    padding: 28px; color: var(--white);
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 200px;
+  }
+  .repo-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; margin-bottom: 8px; line-height: 1.2;
+  }
+  .repo-card-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 24px; }
+  .repo-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); color: var(--navy);
+    font-size: 13px; font-weight: 500;
+    padding: 10px 20px; border-radius: 20px; text-decoration: none;
+    transition: background 0.2s;
+    width: fit-content;
+  }
+  .repo-link:hover { background: var(--blue-light); color: var(--blue); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    padding: 28px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+  }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 20px 40px; }
+    .hero h1 { font-size: 34px; }
+    section { padding: 40px 20px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Gopal Mishra</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for opportunities</div>
+    <h1>Gopal Mishra —<br><em>Test Manager</em> &amp; QA Leader</h1>
+    <p class="hero-role">Test Engineering Associate Manager · Accenture · Pimpri-Chinchwad, India</p>
+    <div class="hero-contacts">
+      <a href="mailto:gop.tester@gmail.com" class="hero-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        gop.tester@gmail.com
+      </a>
+      <a href="tel:+917387085554" class="hero-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +91-7387085554
+      </a>
+      <a href="https://github.com/gmishra05" target="_blank" class="hero-contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        github.com/gmishra05
+      </a>
+    </div>
+    <p class="hero-summary">Accomplished Test Manager with 16+ years leading mission-critical testing initiatives across enterprise applications. Specialising in Agentic AI testing, GenAI validation, cloud migration, and test automation strategy. Proven track record delivering quality for Fortune 500 clients across Retail, Banking, Healthcare, Insurance, and Manufacturing.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">16+</span><span class="stat-label">Years experience</span></div>
+      <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Projects delivered</span></div>
+      <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Industries served</span></div>
+      <div class="stat-item"><span class="stat-num">10K+</span><span class="stat-label">API test cases (TCS)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Skills &amp; Technologies</div>
+  </div>
+  <div class="skills-categories fade-in">
+    <div>
+      <div class="skill-group-label">AI &amp; Automation</div>
+      <div class="skills-pills">
+        <span class="pill highlight">Agentic AI Testing</span>
+        <span class="pill highlight">GenAI / LLM Testing</span>
+        <span class="pill highlight">Agentic AI Test Case Generator</span>
+        <span class="pill">Hallucination Detection</span>
+        <span class="pill">Bias Testing</span>
+        <span class="pill">GitHub Copilot</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">Test Automation Frameworks</div>
+      <div class="skills-pills">
+        <span class="pill">Selenium WebDriver</span>
+        <span class="pill">Robot Framework</span>
+        <span class="pill">Cucumber (BDD)</span>
+        <span class="pill">Rest Assured</span>
+        <span class="pill">TestNG / JUnit</span>
+        <span class="pill">Postman</span>
+        
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">Languages &amp; Backend</div>
+      <div class="skills-pills">
+        <span class="pill">Java</span>
+        <span class="pill">Kotlin</span>
+        <span class="pill">Python</span>
+        <span class="pill">Spring Boot</span>
+        <span class="pill">SQL</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Oracle</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">Cloud &amp; DevOps</div>
+      <div class="skills-pills">
+        <span class="pill">AWS</span>
+        <span class="pill">GCP</span>
+        <span class="pill">Azure</span>
+        <span class="pill">Jenkins</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Kubernetes</span>
+        <span class="pill">Git / Bitbucket</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">Test Management &amp; Process</div>
+      <div class="skills-pills">
+        <span class="pill">Test Strategy &amp; Planning</span>
+        <span class="pill">Agile / Scrum / SAFe</span>
+        <span class="pill">Team Leadership</span>
+        <span class="pill">JIRA / Zephyr</span>
+        <span class="pill">HP ALM</span>
+        <span class="pill">WCAG 2.0/2.1 Accessibility</span>
+        <span class="pill">Risk Assessment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-label">Career</div>
+    <div class="section-title">Professional Experience</div>
+  </div>
+  <div class="exp-timeline fade-in">
+
+    <div class="exp-item">
+      <div class="exp-company-row">
+        <span class="exp-company">Accenture</span>
+        <span class="exp-date">Oct 2021 – Present</span>
+      </div>
+      <div class="exp-title">Test Engineering Associate Manager</div>
+      <div class="exp-desc">Leading testing operations for high-revenue, mission-critical projects spanning GenAI implementations, cloud migrations, and enterprise automation. Key projects include BBY Modernization, Conversational Commerce, GenAI Call Summarization, Healthcare FHIR Stack, and Cloud Migration.</div>
+      <div class="exp-tags">
+        <span class="exp-tag">GenAI Testing</span>
+        <span class="exp-tag">Agentic AI</span>
+        <span class="exp-tag">Microservices</span>
+        <span class="exp-tag">Cloud Migration</span>
+        <span class="exp-tag">Python</span>
+        <span class="exp-tag">Java / Kotlin</span>
+        <span class="exp-tag">Spring Boot</span>
+        <span class="exp-tag">GCP / AWS / Azure</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-company-row">
+        <span class="exp-company">Tata Consultancy Services (TCS)</span>
+        <span class="exp-date">Jan 2013 – Sep 2021</span>
+      </div>
+      <div class="exp-title">Assistant Consultant</div>
+      <div class="exp-desc">Led automation testing for banking clients  managing 10,000+ API test cases. Implemented Selenium-based hybrid frameworks for Client. Recipient of TCS Gems Award for outstanding client delivery.</div>
+      <div class="exp-tags">
+        <span class="exp-tag">Selenium</span>
+        <span class="exp-tag">BDD / POM</span>
+        <span class="exp-tag">Banking APIs</span>
+        <span class="exp-tag">TCS Gems Award</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-company-row">
+        <span class="exp-company">IBM India</span>
+        <span class="exp-date">Nov 2009 – Dec 2012</span>
+      </div>
+      <div class="exp-title">Test Specialist</div>
+      <div class="exp-desc">Functional, system, UAT, and regression testing for enterprise CRM platforms. Managed defect lifecycle using HP Quality Center.</div>
+      <div class="exp-tags">
+        <span class="exp-tag">Functional Testing</span>
+        <span class="exp-tag">UAT</span>
+        <span class="exp-tag">HP Quality Center</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-company-row">
+        <span class="exp-company">Capgemini / TCS / Prasha Solutions</span>
+        <span class="exp-date">Jun 2004 – Sep 2008</span>
+      </div>
+      <div class="exp-title">Early Career Roles</div>
+      <div class="exp-desc">Consultant at Capgemini, Assistant System Engineer at TCS, and Software Engineer at Prasha Solutions — building foundational expertise in software testing and delivery.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-label">Work &amp; Innovation</div>
+    <div class="section-title">Projects</div>
+  </div>
+  <div class="projects-grid fade-in">
+
+    <div class="project-card featured">
+      <div class="project-card-top">
+        <span class="project-badge badge-personal">Personal Innovation</span>
+        <span class="project-icon">🤖</span>
+      </div>
+      <div class="project-name">BP Reader Agent</div>
+      <div class="project-desc">An Agentic AI-powered blood pressure monitoring assistant built using vibe coding with GitHub Copilot. The agent autonomously reads BP data, analyses readings, classifies results, and delivers real-time health summaries and alerts directly to the user via WhatsApp.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">GitHub Copilot</span>
+      </div>
+      <a href="https://github.com/gmishra05/BPReader_Agent" target="_blank" class="project-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        github.com/gmishra05/BPReader_Agent
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-badge badge-enterprise">Enterprise — Accenture</span>
+        <span class="project-icon">⚡</span>
+      </div>
+      <div class="project-name">BBY Modernization — ITC Legacy Modernization</div>
+      <div class="project-desc">A legacy ITC application is being modernised by migrating to a microservices-based architecture. This is a pure backend testing engagement focused on validating microservices, APIs, and database layers across the modernised platform.</div>
+      <div style="margin-bottom: 12px;">
+        <div style="font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 8px;">Role: Automation Test Manager</div>
+        <ul style="font-size: 12px; color: var(--text-muted); line-height: 1.7; padding-left: 16px;">
+          <li>Led backend testing strategy for ITC legacy modernisation, covering microservices API testing across all modernised services</li>
+          <li>Developed an Agentic AI Test Case Generator that autonomously reads API contracts and service specifications to generate test scenarios, significantly reducing manual test authoring effort</li>
+          <li>Designed and executed automated microservices regression suites covering positive, negative, boundary, and data-driven scenarios</li>
+        </ul>
+      </div>
+      <div class="project-tech">
+        <span class="tech-pill">Java</span>
+        <span class="tech-pill">Kotlin</span>
+        <span class="tech-pill">Spring Boot</span>
+        <span class="tech-pill">PostgreSQL</span>
+        <span class="tech-pill">Oracle</span>
+        <span class="tech-pill">Agentic AI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-badge badge-enterprise">Enterprise — Accenture</span>
+        <span class="project-icon">🍟</span>
+      </div>
+      <div class="project-name">Conversational Commerce</div>
+      <div class="project-desc">Led GenAI testing for AI-driven voice and chat interfaces enabling customers to place and track orders across drive-thru, mobile app, and self-ordering kiosks. Performed hallucination detection and intent failure analysis.</div>
+      <div class="project-tech">
+        <span class="tech-pill">Python</span>
+        <span class="tech-pill">Robot Framework</span>
+        <span class="tech-pill">Google Gemini</span>
+        <span class="tech-pill">AWS / GCP</span>
+        <span class="tech-pill">Kubernetes</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-badge badge-enterprise">Enterprise — Accenture</span>
+        <span class="project-icon">📞</span>
+      </div>
+      <div class="project-name">GenAI Call Summarization</div>
+      <div class="project-desc">Developed test strategy for GCP-based GenAI call summarization solution. Validated AI-generated summaries for accuracy and relevance, reducing manual documentation time by 70%. Conducted hallucination and bias testing.</div>
+      <div class="project-tech">
+        <span class="tech-pill">GCP</span>
+        <span class="tech-pill">Google Gemini</span>
+        <span class="tech-pill">Firestore</span>
+        <span class="tech-pill">BigQuery</span>
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <div class="section-header fade-in">
+    <div class="section-label">Recognition</div>
+    <div class="section-title">Key Achievements</div>
+  </div>
+  <div class="achievements-grid fade-in">
+    <div class="ach-card">
+      <div class="ach-icon gold">🏆</div>
+      <div><div class="ach-title">TCS Gems Award</div><div class="ach-desc">Outstanding client delivery and exceptional UAT support for Client</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon blue">🤖</div>
+      <div><div class="ach-title">Agentic AI Pioneer</div><div class="ach-desc">Built AI test case generator achieving near-zero manual test authoring effort</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon green">📉</div>
+      <div><div class="ach-title">70% Efficiency Gain</div><div class="ach-desc">Reduced manual documentation time on Insurance Client GenAI summarization project</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon blue">🌍</div>
+      <div><div class="ach-title">20+ Projects Delivered</div><div class="ach-desc">Mission-critical delivery across Banking, Retail, Healthcare, Insurance &amp; Manufacturing</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon gold">💡</div>
+      <div><div class="ach-title">BP Reader Agent</div><div class="ach-desc">Personal Agentic AI innovation project built with GitHub Copilot vibe coding</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon green">⚡</div>
+      <div><div class="ach-title">40% Test Maintenance Savings</div><div class="ach-desc">Page Object Model framework design on Workday MD Metrics platform</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Contact</div>
+  </div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <p class="contact-intro">Open to new opportunities in test leadership, AI/GenAI quality engineering, and agentic automation. Feel free to reach out via email or phone.</p>
+      <div class="contact-links">
+        <a href="mailto:gop.tester@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          <div><span class="contact-link-label">Email</span><span class="contact-link-value">gop.tester@gmail.com</span></div>
+        </a>
+        <a href="tel:+917387085554" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <div><span class="contact-link-label">Phone</span><span class="contact-link-value">+91-7387085554 / 7028919209</span></div>
+        </a>
+        <a href="https://github.com/gmishra05" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          <div><span class="contact-link-label">GitHub</span><span class="contact-link-value">github.com/gmishra05</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="repo-card">
+      <div>
+        <div class="repo-card-title">BP Reader Agent</div>
+        <div class="repo-card-desc">My latest personal innovation — an Agentic AI assistant that monitors blood pressure and sends WhatsApp alerts. Built with Python, Twilio &amp; GitHub Copilot.</div>
+      </div>
+      <a href="https://github.com/gmishra05/BPReader_Agent" target="_blank" class="repo-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Gopal Mishra · Test Manager &amp; QA Automation Leader</span>
+  <span><a href="mailto:gop.tester@gmail.com">gop.tester@gmail.com</a></span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
